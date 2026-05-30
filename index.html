@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Notifications</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: white;
+    }
+
+    .btn-placement {
+      background-color: #FF6B6B;
+    }
+
+    .btn-ranking {
+      background-color: #4ECDC4;
+    }
+
+    .btn-status {
+      background-color: #45B7D1;
+    }
+
+    .btn-hirings {
+      background-color: #96CEB4;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn.active {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+
+    .notifications {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .notification-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border-left: 5px solid #667eea;
+    }
+
+    .notification-card.placement {
+      border-left-color: #FF6B6B;
+    }
+
+    .notification-card.ranking {
+      border-left-color: #4ECDC4;
+    }
+
+    .notification-card.status {
+      border-left-color: #45B7D1;
+    }
+
+    .notification-card.hirings {
+      border-left-color: #96CEB4;
+    }
+
+    .notification-card h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .notification-card p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .priority {
+      background-color: #FF6B6B;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🎓 Campus Notifications</h1>
+
+    <div class="button-group">
+      <button class="btn btn-placement active" onclick="filterNotifications('placement')">
+        💼 Placement
+      </button>
+      <button class="btn btn-ranking" onclick="filterNotifications('ranking')">
+        📊 Ranking
+      </button>
+      <button class="btn btn-status" onclick="filterNotifications('status')">
+        📢 Status
+      </button>
+      <button class="btn btn-hirings" onclick="filterNotifications('hirings')">
+        🎯 Hirings
+      </button>
+      <button class="btn" style="background-color: #667eea;" onclick="filterNotifications('all')">
+        📌 All
+      </button>
+    </div>
+
+    <div class="notifications" id="notificationsList"></div>
+  </div>
+
+  <script>
+    const notifications = [
+      {
+        id: 1,
+        title: 'TCS Placement Drive',
+        description: 'TCS is conducting placement drive for all eligible students. CTC: 8-10 LPA',
+        category: 'placement',
+        priority: 9
+      },
+      {
+        id: 2,
+        title: 'Microsoft Internship',
+        description: 'Microsoft is hiring for summer internship. 15 positions available.',
+        category: 'hirings',
+        priority: 10
+      },
+      {
+        id: 3,
+        title: 'Merit List Released',
+        description: 'Final semester ranking has been released. Check your standing.',
+        category: 'ranking',
+        priority: 8
+      },
+      {
+        id: 4,
+        title: 'Campus WiFi Maintenance',
+        description: 'WiFi will be down for maintenance on June 1st for 2 hours.',
+        category: 'status',
+        priority: 7
+      },
+      {
+        id: 5,
+        title: 'Infosys Hiring',
+        description: 'Infosys is hiring for full-time roles. CTC: 8-10 LPA',
+        category: 'placement',
+        priority: 8.5
+      },
+      {
+        id: 6,
+        title: 'Google Internship',
+        description: 'Google is hiring exceptional interns for summer 2026. 5 positions.',
+        category: 'hirings',
+        priority: 9.5
+      },
+      {
+        id: 7,
+        title: 'Class Test Schedule',
+        description: 'Mid-semester tests scheduled for next week.',
+        category: 'status',
+        priority: 6
+      },
+      {
+        id: 8,
+        title: 'Amazon SDE Selection',
+        description: 'Amazon SDE internship selection process starts.',
+        category: 'placement',
+        priority: 9.8
+      },
+      {
+        id: 9,
+        title: 'Adobe Internship Program',
+        description: 'Adobe is recruiting interns for Product Development.',
+        category: 'hirings',
+        priority: 8.8
+      },
+      {
+        id: 10,
+        title: 'Performance Update',
+        description: 'Your performance rank updated based on recent assessments.',
+        category: 'ranking',
+        priority: 6.5
+      }
+    ];
+
+    let currentFilter = 'placement';
+
+    function filterNotifications(category) {
+      currentFilter = category;
+      updateButtonStyles();
+      displayNotifications();
+    }
+
+    function displayNotifications() {
+      const container = document.getElementById('notificationsList');
+      container.innerHTML = '';
+
+      let filtered = notifications;
+      if (currentFilter !== 'all') {
+        filtered = notifications.filter(n => n.category === currentFilter);
+      }
+
+      // Sort by priority descending
+      filtered = filtered.sort((a, b) => b.priority - a.priority);
+
+      // Display top 10
+      filtered.slice(0, 10).forEach((notification, index) => {
+        const card = document.createElement('div');
+        card.className = `notification-card ${notification.category}`;
+        card.innerHTML = `
+          <h3>#${index + 1} - ${notification.title}</h3>
+          <p>${notification.description}</p>
+          <span class="badge priority">Priority: ${notification.priority}/10</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateButtonStyles() {
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    // Initial display
+    displayNotifications();
+  </script>
+</body>
+
+</html>
